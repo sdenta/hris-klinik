@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HRIS Klinik - Integrated</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');*{font-family:'Inter',sans-serif}.gradient-bg{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%)}.hover-lift{transition:transform .2s,box-shadow .2s}.hover-lift:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.1)}.badge{display:inline-block;padding:.25rem .75rem;border-radius:9999px;font-size:.75rem;font-weight:500}.badge-success{background:#d1fae5;color:#065f46}.badge-warning{background:#fef3c7;color:#92400e}.badge-danger{background:#fee2e2;color:#991b1b}.badge-info{background:#dbeafe;color:#1e40af}.sidebar-active{background:rgba(255,255,255,.1);border-left:3px solid white}.table-hover tbody tr:hover{background:#f9fafb}.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center}.modal.active{display:flex}.modal-content{background:white;border-radius:16px;max-width:600px;width:90%;max-height:90vh;overflow-y:auto}.form-input{width:100%;padding:.75rem;border:1px solid #e5e7eb;border-radius:8px;font-size:.875rem}.form-input:focus{outline:none;border-color:#667eea;box-shadow:0 0 0 3px rgba(102,126,234,.1)}.btn{padding:.75rem 1.5rem;border-radius:8px;font-weight:500;cursor:pointer;transition:all .2s;border:none;font-size:.875rem}.btn-primary{background:#667eea;color:white}.btn-primary:hover{background:#5568d3;transform:translateY(-1px)}.btn-success{background:#10b981;color:white}.btn-danger{background:#ef4444;color:white}.btn-secondary{background:#e5e7eb;color:#374151}@media print{.no-print{display:none}.sidebar{display:none}.main-content{margin-left:0}}</style>
+</head>
+<body class="bg-gray-50">
+<div class="sidebar fixed left-0 top-0 h-full w-64 gradient-bg text-white shadow-2xl no-print z-50">
+<div class="p-6 border-b border-white border-opacity-20">
+<div class="flex items-center space-x-3">
+<div class="w-12 h-12 rounded-full bg-white bg-opacity-20 flex items-center justify-center"><i class="fas fa-hospital-alt text-2xl"></i></div>
+<div><h1 class="text-xl font-bold">HRIS Klinik</h1><p class="text-xs text-white text-opacity-75">Integrated System</p></div>
+</div>
+</div>
+<nav class="p-4">
+<a href="#" onclick="showPage('dashboard')" class="sidebar-item sidebar-active flex items-center space-x-3 p-3 rounded-lg mb-2 hover:bg-white hover:bg-opacity-10" data-page="dashboard"><i class="fas fa-chart-line w-5"></i><span>Dashboard</span></a>
+<a href="#" onclick="showPage('karyawan')" class="sidebar-item flex items-center space-x-3 p-3 rounded-lg mb-2 hover:bg-white hover:bg-opacity-10" data-page="karyawan"><i class="fas fa-users w-5"></i><span>Data Karyawan</span></a>
+<a href="#" onclick="showPage('absensi')" class="sidebar-item flex items-center space-x-3 p-3 rounded-lg mb-2 hover:bg-white hover:bg-opacity-10" data-page="absensi"><i class="fas fa-clock w-5"></i><span>Absensi</span></a>
+<a href="#" onclick="showPage('penggajian')" class="sidebar-item flex items-center space-x-3 p-3 rounded-lg mb-2 hover:bg-white hover:bg-opacity-10" data-page="penggajian"><i class="fas fa-money-bill-wave w-5"></i><span>Penggajian</span></a>
+<a href="#" onclick="showPage('setup')" class="sidebar-item flex items-center space-x-3 p-3 rounded-lg mb-2 hover:bg-white hover:bg-opacity-10" data-page="setup"><i class="fas fa-cog w-5"></i><span>Setup & Tutorial</span></a>
+</nav>
+<div class="absolute bottom-0 left-0 right-0 p-4 border-t border-white border-opacity-20">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full bg-white bg-opacity-20 flex items-center justify-center"><i class="fas fa-user"></i></div>
+<div class="flex-1"><p class="font-medium text-sm">Admin Klinik</p><p class="text-xs text-white text-opacity-75">Administrator</p></div>
+</div>
+</div>
+</div>
+<div class="main-content ml-64 p-8">
+<div id="dashboard-page" class="page">
+<div class="mb-8"><h2 class="text-3xl font-bold text-gray-800 mb-2">Dashboard</h2><p class="text-gray-600">Ringkasan sistem HRIS terintegrasi</p></div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-white rounded-xl shadow-sm p-6 hover-lift">
+<div class="flex items-center justify-between mb-3">
+<div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center"><i class="fas fa-users text-blue-600 text-xl"></i></div>
+<span class="badge badge-info">Aktif</span>
+</div>
+<h3 class="text-2xl font-bold text-gray-800 mb-1" id="stat-total-karyawan">0</h3>
+<p class="text-gray-600 text-sm">Total Karyawan</p>
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6 hover-lift">
+<div class="flex items-center justify-between mb-3">
+<div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center"><i class="fas fa-check-circle text-green-600 text-xl"></i></div>
+<span class="badge badge-success">Hari Ini</span>
+</div>
+<h3 class="text-2xl font-bold text-gray-800 mb-1" id="stat-hadir">0</h3>
+<p class="text-gray-600 text-sm">Sudah Absen</p>
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6 hover-lift">
+<div class="flex items-center justify-between mb-3">
+<div class="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center"><i class="fas fa-clock text-yellow-600 text-xl"></i></div>
+<span class="badge badge-warning">Hari Ini</span>
+</div>
+<h3 class="text-2xl font-bold text-gray-800 mb-1" id="stat-terlambat">0</h3>
+<p class="text-gray-600 text-sm">Terlambat</p>
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6 hover-lift">
+<div class="flex items-center justify-between mb-3">
+<div class="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center"><i class="fas fa-times-circle text-red-600 text-xl"></i></div>
+<span class="badge badge-danger">Hari Ini</span>
+</div>
+<h3 class="text-2xl font-bold text-gray-800 mb-1" id="stat-belum">0</h3>
+<p class="text-gray-600 text-sm">Belum Absen</p>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6">
+<h3 class="text-lg font-semibold mb-4">Absensi Hari Ini</h3>
+<div class="overflow-x-auto">
+<table class="w-full table-hover">
+<thead><tr class="border-b"><th class="text-left py-3 px-2 text-sm font-medium text-gray-600">Nama</th><th class="text-left py-3 px-2 text-sm font-medium text-gray-600">Check In</th><th class="text-left py-3 px-2 text-sm font-medium text-gray-600">Status</th></tr></thead>
+<tbody id="dashboard-absensi-today"></tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="karyawan-page" class="page hidden">
+<div class="mb-6 flex justify-between items-center">
+<div><h2 class="text-3xl font-bold text-gray-800 mb-2">Data Karyawan</h2><p class="text-gray-600">Kelola data karyawan - Data otomatis tersinkron dengan sistem absensi</p></div>
+<button onclick="openModal('modal-karyawan')" class="btn btn-primary"><i class="fas fa-plus mr-2"></i>Tambah Karyawan</button>
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6">
+<div class="overflow-x-auto">
+<table class="w-full table-hover">
+<thead><tr class="border-b"><th class="text-left py-3 px-2 text-sm font-medium text-gray-600">NIK</th><th class="text-left py-3 px-2 text-sm font-medium text-gray-600">Nama</th><th class="text-left py-3 px-2 text-sm font-medium text-gray-600">Jabatan</th><th class="text-left py-3 px-2 text-sm font-medium text-gray-600">Gaji</th><th class="text-left py-3 px-2 text-sm font-medium text-gray-600">Aksi</th></tr></thead>
+<tbody id="table-karyawan"></tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="absensi-page" class="page hidden">
+<div class="mb-6"><h2 class="text-3xl font-bold text-gray-800 mb-2">Data Absensi</h2><p class="text-gray-600">Monitoring absensi karyawan real-time</p></div>
+<div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+<div class="flex gap-4">
+<input type="date" id="filter-date" class="form-input" onchange="filterAbsensi()">
+<button onclick="exportAbsensi()" class="btn btn-success"><i class="fas fa-download mr-2"></i>Export Excel</button>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6">
+<div class="overflow-x-auto">
+<table class="w-full table-hover">
+<thead><tr class="border-b"><th class="text-left py-3 px-2 text-sm font-medium text-gray-600">Tanggal</th><th class="text-left py-3 px-2 text-sm font-medium text-gray-600">Nama</th><th class="text-left py-3 px-2 text-sm font-medium text-gray-600">Check In</th><th class="text-left py-3 px-2 text-sm font-medium text-gray-600">Check Out</th><th class="text-left py-3 px-2 text-sm font-medium text-gray-600">Status</th></tr></thead>
+<tbody id="table-absensi"></tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="penggajian-page" class="page hidden">
+<div class="mb-6"><h2 class="text-3xl font-bold text-gray-800 mb-2">Penggajian</h2><p class="text-gray-600">Generate slip gaji berdasarkan data absensi</p></div>
+<div class="bg-white rounded-xl shadow-sm p-6 mb-6">
+<div class="grid grid-cols-3 gap-4">
+<select id="select-bulan" class="form-input">
+<option value="">Pilih Bulan</option>
+<option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option>
+<option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option>
+<option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option>
+<option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+</select>
+<select id="select-tahun" class="form-input">
+<option value="">Pilih Tahun</option>
+<option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option>
+</select>
+<button onclick="generateGaji()" class="btn btn-primary"><i class="fas fa-calculator mr-2"></i>Generate</button>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6">
+<div id="gaji-result"></div>
+</div>
+</div>
+<div id="setup-page" class="page hidden">
+<div class="mb-6"><h2 class="text-3xl font-bold text-gray-800 mb-2">Setup & Tutorial</h2><p class="text-gray-600">Panduan lengkap penggunaan sistem</p></div>
+<div class="grid grid-cols-1 gap-6">
+<div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl shadow-xl p-8 text-white">
+<h3 class="text-2xl font-bold mb-4">🎯 Link Absensi Karyawan</h3>
+<p class="mb-4">Bagikan link ini kepada karyawan untuk absensi:</p>
+<div class="bg-white bg-opacity-20 rounded-lg p-4 mb-4">
+<code class="text-sm" id="absensi-link">Buka file absensi-karyawan.html</code>
+</div>
+<button onclick="copyLink()" class="bg-white text-purple-600 px-6 py-2 rounded-lg font-semibold hover:bg-opacity-90">
+<i class="fas fa-copy mr-2"></i>Copy Link
+</button>
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6">
+<h3 class="text-xl font-bold mb-4">📱 Cara Karyawan Absen</h3>
+<div class="space-y-4">
+<div class="flex items-start space-x-3">
+<div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0"><span class="text-purple-600 font-bold">1</span></div>
+<div><p class="font-semibold">Buka Link Absensi</p><p class="text-sm text-gray-600">Karyawan buka link yang sudah dibagikan</p></div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0"><span class="text-purple-600 font-bold">2</span></div>
+<div><p class="font-semibold">Login dengan NIK</p><p class="text-sm text-gray-600">Masukkan NIK yang sudah didaftarkan admin</p></div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0"><span class="text-purple-600 font-bold">3</span></div>
+<div><p class="font-semibold">Klik Check In/Out</p><p class="text-sm text-gray-600">Tekan tombol saat datang dan pulang</p></div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6">
+<h3 class="text-xl font-bold mb-4">⚙️ Setting Jam Kerja</h3>
+<div class="grid grid-cols-2 gap-4">
+<div><label class="block text-sm font-medium mb-2">Jam Masuk</label><input type="time" id="jam-masuk" value="08:00" class="form-input"></div>
+<div><label class="block text-sm font-medium mb-2">Toleransi Keterlambatan (menit)</label><input type="number" id="toleransi" value="0" class="form-input"></div>
+</div>
+<button onclick="saveSettings()" class="btn btn-primary mt-4">Simpan Setting</button>
+</div>
+<div class="bg-white rounded-xl shadow-sm p-6">
+<h3 class="text-xl font-bold mb-4">💾 Backup & Restore Data</h3>
+<div class="space-y-3">
+<button onclick="backupData()" class="btn btn-success w-full"><i class="fas fa-download mr-2"></i>Backup Data ke File</button>
+<button onclick="document.getElementById('restore-file').click()" class="btn btn-secondary w-full"><i class="fas fa-upload mr-2"></i>Restore Data dari File</button>
+<input type="file" id="restore-file" class="hidden" accept=".json" onchange="restoreData(event)">
+<button onclick="clearAllData()" class="btn btn-danger w-full"><i class="fas fa-trash mr-2"></i>Reset Semua Data</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="modal-karyawan" class="modal">
+<div class="modal-content">
+<div class="p-6 border-b flex justify-between items-center">
+<h3 class="text-xl font-bold">Tambah Karyawan</h3>
+<button onclick="closeModal('modal-karyawan')"><i class="fas fa-times"></i></button>
+</div>
+<form id="form-karyawan" class="p-6">
+<div class="grid grid-cols-2 gap-4">
+<div><label class="block text-sm font-medium mb-2">NIK</label><input type="text" id="karyawan-nik" class="form-input" required placeholder="Contoh: KLN001"></div>
+<div><label class="block text-sm font-medium mb-2">Nama Lengkap</label><input type="text" id="karyawan-nama" class="form-input" required></div>
+<div><label class="block text-sm font-medium mb-2">Jabatan</label><input type="text" id="karyawan-jabatan" class="form-input" required></div>
+<div><label class="block text-sm font-medium mb-2">Departemen</label>
+<select id="karyawan-departemen" class="form-input" required>
+<option value="">Pilih</option>
+<option value="Medis">Medis</option>
+<option value="Keperawatan">Keperawatan</option>
+<option value="Administrasi">Administrasi</option>
+<option value="Farmasi">Farmasi</option>
+</select>
+</div>
+<div class="col-span-2"><label class="block text-sm font-medium mb-2">Gaji Pokok (Rp)</label><input type="number" id="karyawan-gaji" class="form-input" required></div>
+</div>
+<div class="mt-6 flex justify-end space-x-3">
+<button type="button" onclick="closeModal('modal-karyawan')" class="btn btn-secondary">Batal</button>
+<button type="submit" class="btn btn-primary">Simpan</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+let karyawanData=JSON.parse(localStorage.getItem('karyawanData')||'[]');
+let absensiData=JSON.parse(localStorage.getItem('absensiData')||'[]');
+let settings=JSON.parse(localStorage.getItem('settings')||'{"jamMasuk":"08:00","toleransi":0}');
+
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(p+'-page').classList.remove('hidden');document.querySelectorAll('.sidebar-item').forEach(x=>x.classList.remove('sidebar-active'));document.querySelector(`[data-page="${p}"]`).classList.add('sidebar-active')}
+function openModal(m){document.getElementById(m).classList.add('active')}
+function closeModal(m){document.getElementById(m).classList.remove('active');if(m.includes('modal'))document.getElementById(m.replace('modal-','form-')).reset()}
+
+function updateDashboard(){
+const today=new Date().toISOString().split('T')[0];
+const aktif=karyawanData.filter(k=>k.status==='Aktif');
+const hadirToday=absensiData.filter(a=>a.tanggal===today);
+const terlambat=hadirToday.filter(a=>a.status==='Terlambat');
+const belum=aktif.length-hadirToday.length;
+
+document.getElementById('stat-total-karyawan').textContent=aktif.length;
+document.getElementById('stat-hadir').textContent=hadirToday.length;
+document.getElementById('stat-terlambat').textContent=terlambat.length;
+document.getElementById('stat-belum').textContent=belum;
+
+const tbody=document.getElementById('dashboard-absensi-today');
+if(hadirToday.length===0){tbody.innerHTML='<tr><td colspan="3" class="text-center py-8 text-gray-500">Belum ada yang absen</td></tr>'}
+else{tbody.innerHTML=hadirToday.map(a=>`<tr><td class="py-3 px-2 text-sm">${a.nama}</td><td class="py-3 px-2 text-sm">${a.checkIn}</td><td class="py-3 px-2 text-sm"><span class="badge badge-${a.status==='Hadir'?'success':'warning'}">${a.status}</span></td></tr>`).join('')}
+}
+
+function renderKaryawan(){
+const t=document.getElementById('table-karyawan');
+if(karyawanData.length===0){t.innerHTML='<tr><td colspan="5" class="text-center py-8 text-gray-500">Belum ada karyawan. Klik "Tambah Karyawan" untuk mulai.</td></tr>';return}
+t.innerHTML=karyawanData.map(k=>`<tr><td class="py-3 px-2 text-sm font-mono">${k.nik}</td><td class="py-3 px-2 text-sm font-medium">${k.nama}</td><td class="py-3 px-2 text-sm">${k.jabatan}</td><td class="py-3 px-2 text-sm">Rp ${k.gaji.toLocaleString('id-ID')}</td><td class="py-3 px-2 text-sm"><button onclick="deleteKaryawan('${k.nik}')" class="text-red-600"><i class="fas fa-trash"></i></button></td></tr>`).join('')
+}
+
+document.getElementById('form-karyawan').addEventListener('submit',function(e){
+e.preventDefault();
+const k={nik:document.getElementById('karyawan-nik').value.toUpperCase(),nama:document.getElementById('karyawan-nama').value,jabatan:document.getElementById('karyawan-jabatan').value,departemen:document.getElementById('karyawan-departemen').value,gaji:parseInt(document.getElementById('karyawan-gaji').value),status:'Aktif'};
+if(karyawanData.find(x=>x.nik===k.nik)){alert('NIK sudah terdaftar!');return}
+karyawanData.push(k);
+localStorage.setItem('karyawanData',JSON.stringify(karyawanData));
+renderKaryawan();updateDashboard();closeModal('modal-karyawan');this.reset();
+alert('✅ Karyawan berhasil ditambahkan!\n\nNIK: '+k.nik+'\nNama: '+k.nama+'\n\nBagikan NIK ini kepada karyawan untuk login di sistem absensi.')
+});
+
+function deleteKaryawan(nik){if(confirm('Hapus karyawan dengan NIK: '+nik+'?')){karyawanData=karyawanData.filter(k=>k.nik!==nik);localStorage.setItem('karyawanData',JSON.stringify(karyawanData));renderKaryawan();updateDashboard()}}
+
+function renderAbsensi(){
+const t=document.getElementById('table-absensi');
+const filtered=absensiData.sort((a,b)=>new Date(b.tanggal)-new Date(a.tanggal));
+if(filtered.length===0){t.innerHTML='<tr><td colspan="5" class="text-center py-8 text-gray-500">Belum ada data absensi</td></tr>';return}
+t.innerHTML=filtered.map(a=>`<tr><td class="py-3 px-2 text-sm">${a.tanggal}</td><td class="py-3 px-2 text-sm">${a.nama}</td><td class="py-3 px-2 text-sm">${a.checkIn||'-'}</td><td class="py-3 px-2 text-sm">${a.checkOut||'-'}</td><td class="py-3 px-2 text-sm"><span class="badge badge-${a.status==='Hadir'?'success':'warning'}">${a.status}</span></td></tr>`).join('')
+}
+
+function filterAbsensi(){
+const date=document.getElementById('filter-date').value;
+const t=document.getElementById('table-absensi');
+const filtered=date?absensiData.filter(a=>a.tanggal===date):absensiData;
+if(filtered.length===0){t.innerHTML='<tr><td colspan="5" class="text-center py-8 text-gray-500">Tidak ada data</td></tr>';return}
+t.innerHTML=filtered.map(a=>`<tr><td class="py-3 px-2 text-sm">${a.tanggal}</td><td class="py-3 px-2 text-sm">${a.nama}</td><td class="py-3 px-2 text-sm">${a.checkIn||'-'}</td><td class="py-3 px-2 text-sm">${a.checkOut||'-'}</td><td class="py-3 px-2 text-sm"><span class="badge badge-${a.status==='Hadir'?'success':'warning'}">${a.status}</span></td></tr>`).join('')
+}
+
+function generateGaji(){
+const bulan=document.getElementById('select-bulan').value;
+const tahun=document.getElementById('select-tahun').value;
+if(!bulan||!tahun){alert('Pilih bulan dan tahun');return}
+const container=document.getElementById('gaji-result');
+const html=karyawanData.filter(k=>k.status==='Aktif').map(k=>{
+const days=absensiData.filter(a=>a.nik===k.nik&&a.tanggal.startsWith(tahun+'-'+(bulan.padStart(2,'0')))).length;
+const tunjangan=k.gaji*0.2;
+const potongan=k.gaji*0.05;
+const total=k.gaji+tunjangan-potongan;
+return`<div class="border-b pb-4 mb-4"><div class="flex justify-between items-center"><div><p class="font-bold">${k.nama}</p><p class="text-sm text-gray-600">${k.jabatan} - NIK: ${k.nik}</p></div><div class="text-right"><p class="text-sm text-gray-600">Hadir: ${days} hari</p></div></div><div class="grid grid-cols-3 gap-4 mt-3"><div><p class="text-xs text-gray-600">Gaji Pokok</p><p class="font-semibold">Rp ${k.gaji.toLocaleString('id-ID')}</p></div><div><p class="text-xs text-gray-600">Tunjangan</p><p class="font-semibold text-green-600">+Rp ${tunjangan.toLocaleString('id-ID')}</p></div><div><p class="text-xs text-gray-600">Total</p><p class="font-bold text-lg">Rp ${total.toLocaleString('id-ID')}</p></div></div></div>`
+}).join('');
+container.innerHTML=html||'<p class="text-center text-gray-500 py-8">Tidak ada data</p>'
+}
+
+function exportAbsensi(){
+const csv='Tanggal,NIK,Nama,Check In,Check Out,Status\n'+absensiData.map(a=>`${a.tanggal},${a.nik},${a.nama},${a.checkIn||'-'},${a.checkOut||'-'},${a.status}`).join('\n');
+const blob=new Blob([csv],{type:'text/csv'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;a.download='absensi-'+new Date().toISOString().split('T')[0]+'.csv';
+a.click()
+}
+
+function copyLink(){
+const link='Buka file: absensi-karyawan.html di browser yang sama';
+navigator.clipboard.writeText(link);
+alert('✅ Instruksi berhasil di-copy!\n\nPastikan file absensi-karyawan.html dibuka di browser yang sama dengan file ini agar data tersinkron.')
+}
+
+function saveSettings(){
+settings.jamMasuk=document.getElementById('jam-masuk').value;
+settings.toleransi=parseInt(document.getElementById('toleransi').value);
+localStorage.setItem('settings',JSON.stringify(settings));
+alert('✅ Setting berhasil disimpan!')
+}
+
+function backupData(){
+const data={karyawan:karyawanData,absensi:absensiData,settings:settings,timestamp:new Date().toISOString()};
+const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;a.download='hris-backup-'+new Date().toISOString().split('T')[0]+'.json';
+a.click();
+alert('✅ Backup berhasil! File tersimpan di Downloads.')
+}
+
+function restoreData(e){
+const file=e.target.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=function(ev){
+try{
+const data=JSON.parse(ev.target.result);
+karyawanData=data.karyawan||[];
+absensiData=data.absensi||[];
+settings=data.settings||{jamMasuk:'08:00',toleransi:0};
+localStorage.setItem('karyawanData',JSON.stringify(karyawanData));
+localStorage.setItem('absensiData',JSON.stringify(absensiData));
+localStorage.setItem('settings',JSON.stringify(settings));
+alert('✅ Data berhasil di-restore!');
+location.reload()
+}catch(err){alert('❌ File backup tidak valid!')}
+};
+reader.readAsText(file)
+}
+
+function clearAllData(){
+if(confirm('⚠️ PERINGATAN!\n\nIni akan menghapus SEMUA data:\n- Data karyawan\n- Data absensi\n- Setting\n\nApakah Anda yakin?')){
+if(confirm('Konfirmasi sekali lagi: Hapus semua data?')){
+localStorage.clear();
+alert('✅ Semua data berhasil dihapus!');
+location.reload()
+}}}
+
+document.addEventListener('DOMContentLoaded',function(){
+document.getElementById('filter-date').valueAsDate=new Date();
+document.getElementById('jam-masuk').value=settings.jamMasuk;
+document.getElementById('toleransi').value=settings.toleransi;
+updateDashboard();renderKaryawan();renderAbsensi()
+});
+</script>
+</body>
+</html>
